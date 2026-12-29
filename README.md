@@ -43,6 +43,14 @@ writes `dossier.json` with the vendored make.fun library:
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
+Before copying anything, `main.ts` pre-flights the hand-in: `game/index.html`
+must exist and the four screenshots (`1-play.jpg`, `2-aim.jpg`, `3-sweep.jpg`,
+`4-end.jpg`) must each be a real JPEG no larger than 256 KiB — a missing,
+empty, oversized or non-JPEG shot stops the run and names the file. On success
+it verifies the dossier holds all 4 screenshots and prints a short match /
+controls summary. That summary is console-only: `dossier.json` stays
+byte-identical to what the vendored `buildDossier` produces.
+
 Source layout: `game/src/config.js` (rink and tuning), `physics.js`
 (sliding, curl, collisions, scoring), `ai.js` (the Glacier skip),
 `render.js` (ice, stones, brush trails, scoreboard), `audio.js`
